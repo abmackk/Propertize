@@ -1,0 +1,170 @@
+{
+  "brokers": [
+    {
+      "id": "broker1",
+      "name": "Rajesh Sharma",
+      "phoneNumber": "+919876543210"
+    },
+    {
+      "id": "broker2",
+      "name": "Priya Verma",
+      "phoneNumber": "+919876543211"
+    },
+    {
+      "id": "broker3",
+      "name": "Amit Patel",
+      "phoneNumber": "+919876543212"
+    }
+  ],
+  "properties": [
+    {
+      "id": "prop1",
+      "title": "Luxury 3BHK Flat in Green Valley",
+      "type": "flat",
+      "price": 8500000,
+      "location": "Green Valley, Mumbai",
+      "area": "1450 sq ft",
+      "description": "Beautiful 3 bedroom apartment with modern amenities, parking space, and 24/7 security. Close to metro station and shopping mall.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "North",
+        "entranceDirection": "North-East",
+        "isVastuCompliant": true
+      },
+      "brokerId": "broker1"
+    },
+    {
+      "id": "prop2",
+      "title": "Residential Plot in Sunny Meadows",
+      "type": "plot",
+      "price": 4500000,
+      "location": "Sunny Meadows, Bangalore",
+      "area": "2400 sq yards",
+      "description": "Prime residential plot in a gated community. Clear title, all utilities available. East facing.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "East",
+        "entranceDirection": "East",
+        "isVastuCompliant": true
+      },
+      "brokerId": "broker2"
+    },
+    {
+      "id": "prop3",
+      "title": "Spacious Independent House",
+      "type": "house",
+      "price": 15000000,
+      "location": "Lake View Colony, Hyderabad",
+      "area": "3200 sq ft",
+      "description": "Double story independent house with 4 bedrooms, spacious living room, modular kitchen, and large garden area. Peaceful locality.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "South",
+        "entranceDirection": "South-East",
+        "isVastuCompliant": false
+      },
+      "brokerId": "broker3"
+    },
+    {
+      "id": "prop4",
+      "title": "Modern 2BHK Flat in City Center",
+      "type": "flat",
+      "price": 5500000,
+      "location": "City Center, Delhi",
+      "area": "980 sq ft",
+      "description": "Affordable 2BHK in prime location. Good ventilation, ample sunlight. Near metro and bus stand.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "West",
+        "entranceDirection": "North",
+        "isVastuCompliant": false
+      },
+      "brokerId": "broker1"
+    },
+    {
+      "id": "prop5",
+      "title": "Commercial Plot on Main Road",
+      "type": "plot",
+      "price": 25000000,
+      "location": "MG Road, Pune",
+      "area": "5000 sq ft",
+      "description": "Excellent commercial plot on main road. High footfall area, ideal for retail or office space.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "North",
+        "entranceDirection": "North",
+        "isVastuCompliant": true
+      },
+      "brokerId": "broker2"
+    },
+    {
+      "id": "prop6",
+      "title": "Cozy 4BHK Villa",
+      "type": "house",
+      "price": 22000000,
+      "location": "Palm Gardens, Chennai",
+      "area": "2800 sq ft",
+      "description": "Elegant villa in premium society. Private pool, clubhouse access, 24/7 security.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "East",
+        "entranceDirection": "East",
+        "isVastuCompliant": true
+      },
+      "brokerId": "broker3"
+    },
+    {
+      "id": "prop7",
+      "title": "Budget 1BHK Flat",
+      "type": "flat",
+      "price": 2500000,
+      "location": "Suburb, Kolkata",
+      "area": "550 sq ft",
+      "description": "Affordable 1BHK flat for first-time buyers. Good connectivity to railway station.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "South",
+        "entranceDirection": "South-West",
+        "isVastuCompliant": false
+      },
+      "brokerId": "broker1"
+    },
+    {
+      "id": "prop8",
+      "title": "Agricultural Land",
+      "type": "plot",
+      "price": 800000,
+      "location": "Outskirts, Jaipur",
+      "area": "2 acres",
+      "description": "Fertile agricultural land with water connection. Suitable for farming or future development.",
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+      ],
+      "vastu": {
+        "facingDirection": "North",
+        "entranceDirection": "North",
+        "isVastuCompliant": true
+      },
+      "brokerId": "broker2"
+    }
+  ]
+}

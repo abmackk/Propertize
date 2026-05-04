@@ -1,0 +1,12 @@
+[
+  {"phoneNumber": "+919876543210", "name": "Rajesh Sharma", "userType": "broker", "isProfileComplete": true},
+  {"phoneNumber": "+919876543211", "name": "Priya Verma", "userType": "broker", "isProfileComplete": true},
+  {"phoneNumber": "+919876543212", "name": "Amit Patel", "userType": "broker", "isProfileComplete": true},
+  {"phoneNumber": "+919876543213", "name": "Sneha Gupta", "userType": "broker", "isProfileComplete": true},
+  {"phoneNumber": "+919876543214", "name": "Vikram Singh", "userType": "broker", "isProfileComplete": true},
+  {"phoneNumber": "+919998877660", "name": "Rahul Mehta", "userType": "user", "isProfileComplete": true},
+  {"phoneNumber": "+919998877661", "name": "Anita Desai", "userType": "user", "isProfileComplete": true},
+  {"phoneNumber": "+919998877662", "name": "Vijay Kumar", "userType": "user", "isProfileComplete": true},
+  {"phoneNumber": "+919998877663", "name": "Sunita Rao", "userType": "user", "isProfileComplete": true},
+  {"phoneNumber": "+919998877664", "name": "Ravi Krishnan", "userType": "user", "isProfileComplete": true}
+]
