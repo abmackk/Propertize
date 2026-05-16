@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import com.google.firebase.firestore.DocumentSnapshot
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -79,11 +80,11 @@ fun LazyGridState.isScrolledToEnd(buffer: Int = 3): Boolean {
 
 class Paginator<T>(
     private val scope: kotlinx.coroutines.CoroutineScope,
-    private val loadMore: suspend (Int) -> List<T>,
+    private val loadMore: suspend (DocumentSnapshot?) -> Pair<List<T>, DocumentSnapshot?>,
     private val onItemsLoaded: (List<T>) -> Unit,
     private val onError: (String?) -> Unit = {}
 ) {
-    private var currentPage = 0
+    private var lastDocument: DocumentSnapshot? = null
     private var isLoading = false
     private var hasMoreItems = true
     private var loadJob: Job? = null
@@ -96,11 +97,11 @@ class Paginator<T>(
             isLoading = true
             try {
                 delay(300)
-                val items = loadMore(currentPage)
+                val (items, nextCursor) = loadMore(lastDocument)
                 if (items.isEmpty()) {
                     hasMoreItems = false
                 } else {
-                    currentPage++
+                    lastDocument = nextCursor
                     onItemsLoaded(items)
                 }
             } catch (e: Exception) {
@@ -112,7 +113,7 @@ class Paginator<T>(
     }
 
     fun reset() {
-        currentPage = 0
+        lastDocument = null
         isLoading = false
         hasMoreItems = true
         loadJob?.cancel()
@@ -125,7 +126,7 @@ class Paginator<T>(
 
     val state: PaginationState
         get() = PaginationState(
-            currentPage = currentPage,
+            currentPage = 0,
             isLoading = isLoading,
             hasMoreItems = hasMoreItems
         )
@@ -133,7 +134,7 @@ class Paginator<T>(
 
 @Composable
 fun <T> rememberPaginator(
-    loadMore: suspend (Int) -> List<T>,
+    loadMore: suspend (DocumentSnapshot?) -> Pair<List<T>, DocumentSnapshot?>,
     onItemsLoaded: (List<T>) -> Unit,
     onError: (String?) -> Unit = {}
 ): Paginator<T> {

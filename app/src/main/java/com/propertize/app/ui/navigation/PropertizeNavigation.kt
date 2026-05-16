@@ -11,12 +11,11 @@ import com.propertize.app.ui.screens.addproperty.AddPropertyScreen
 import com.propertize.app.ui.screens.auth.AuthScreen
 import com.propertize.app.ui.screens.broker.BrokerDetailScreen
 import com.propertize.app.ui.screens.calculator.MortgageCalculatorScreen
-import com.propertize.app.ui.screens.compare.CompareScreen
 import com.propertize.app.ui.screens.detail.PropertyDetailScreen
-import com.propertize.app.ui.screens.detail.PropertyDetailViewModel
 import com.propertize.app.ui.screens.home.HomeScreen
-import com.propertize.app.ui.screens.home.HomeViewModel
 import com.propertize.app.ui.screens.main.MainScreen
+import com.propertize.app.ui.screens.map.MapScreen
+import com.propertize.app.ui.screens.presets.SearchPresetsScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 
 sealed class Screen(val route: String) {
@@ -29,9 +28,12 @@ sealed class Screen(val route: String) {
     data object BrokerDetail : Screen("broker/{brokerId}") {
         fun createRoute(brokerId: String) = "broker/$brokerId"
     }
-    data object Compare : Screen("compare")
-    data object Calculator : Screen("calculator")
+    data object Calculator : Screen("calculator/{initialPrice}") {
+        fun createRoute(initialPrice: Long = 0) = "calculator/$initialPrice"
+    }
     data object AddProperty : Screen("add_property")
+    data object Map : Screen("map")
+    data object Presets : Screen("presets")
 }
 
 @Composable
@@ -60,11 +62,8 @@ fun PropertizeNavigation(
                 onAddPropertyClick = {
                     navController.navigate(Screen.AddProperty.route)
                 },
-                onCompareClick = {
-                    navController.navigate(Screen.Compare.route)
-                },
-                onCalculatorClick = {
-                    navController.navigate(Screen.Calculator.route)
+                onCalculatorClick = { initialPrice ->
+                    navController.navigate(Screen.Calculator.createRoute(initialPrice ?: 0L))
                 },
                 onLogout = {
                     navController.navigate(Screen.Auth.route) {
@@ -83,7 +82,10 @@ fun PropertizeNavigation(
             val propertyId = backStackEntry.arguments?.getString("propertyId") ?: return@composable
             PropertyDetailScreen(
                 propertyId = propertyId,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() },
+                onCalculatorClick = { price ->
+                    navController.navigate(Screen.Calculator.createRoute(price))
+                }
             )
         }
 
@@ -94,15 +96,19 @@ fun PropertizeNavigation(
             )
         }
 
-        composable(Screen.Compare.route) {
-            CompareScreen(
+        composable(
+            route = Screen.Calculator.route,
+            arguments = listOf(navArgument("initialPrice") { type = NavType.LongType; defaultValue = 0L })
+        ) { backStackEntry ->
+            val initialPrice = backStackEntry.arguments?.getLong("initialPrice") ?: 0L
+            MortgageCalculatorScreen(
                 onBackClick = { navController.popBackStack() },
-                onCompareProperties = { }
+                initialPrice = initialPrice
             )
         }
 
-        composable(Screen.Calculator.route) {
-            MortgageCalculatorScreen(
+        composable(Screen.Presets.route) {
+            SearchPresetsScreen(
                 onBackClick = { navController.popBackStack() }
             )
         }

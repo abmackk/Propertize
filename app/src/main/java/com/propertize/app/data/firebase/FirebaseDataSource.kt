@@ -1,7 +1,10 @@
 package com.propertize.app.data.firebase
 
+import android.content.Context
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ktx.snapshots
+import com.propertize.app.data.local.LocalAssetsDataSource
 import com.propertize.app.data.model.BrokerDto
 import com.propertize.app.data.model.PropertyDto
 import com.propertize.app.data.model.UserDto
@@ -13,71 +16,147 @@ import javax.inject.Singleton
 
 @Singleton
 class FirebaseDataSource @Inject constructor(
-    private val firestore: FirebaseFirestore
+    private val firestore: FirebaseFirestore,
+    context: Context
 ) {
-    fun getProperties(): Flow<List<PropertyDto>> {
-        return firestore.collection("properties")
-            .snapshots()
-            .map { snapshot ->
-                snapshot.documents.mapNotNull { doc ->
-                    try {
-                        PropertyDto(
-                            id = doc.id,
-                            title = doc.getString("title") ?: "",
-                            type = doc.getString("type") ?: "flat",
-                            price = doc.getLong("price") ?: 0L,
-                            location = doc.getString("location") ?: "",
-                            area = doc.getString("area") ?: "",
-                            description = doc.getString("description") ?: "",
-                            imageUrls = (doc.get("imageUrls") as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
-                            facingDirection = doc.getString("vastu.facingDirection"),
-                            entranceDirection = doc.getString("vastu.entranceDirection"),
-                            isVastuCompliant = doc.getBoolean("vastu.isVastuCompliant"),
-                            brokerId = doc.getString("brokerId") ?: ""
-                        )
-                    } catch (e: Exception) {
-                        null
-                    }
-                }
-            }
+    private val localAssetsDataSource = LocalAssetsDataSource(context)
+    private var localPropertiesCache: List<PropertyDto>? = null
+    private var localBrokersCache: List<BrokerDto>? = null
+
+    private fun getLocalProperties(): List<PropertyDto> {
+        if (localPropertiesCache == null) {
+            localPropertiesCache = localAssetsDataSource.loadProperties()
+        }
+        return localPropertiesCache!!
     }
 
-    suspend fun getPropertyById(id: String): PropertyDto? {
+    private fun getLocalBrokers(): List<BrokerDto> {
+        if (localBrokersCache == null) {
+            localBrokersCache = localAssetsDataSource.loadBrokers()
+        }
+        return localBrokersCache!!
+    }
+
+    private fun toPropertyDto(doc: DocumentSnapshot): PropertyDto? {
         return try {
-            val doc = firestore.collection("properties").document(id).get().await()
-            if (doc.exists()) {
-                PropertyDto(
-                    id = doc.id,
-                    title = doc.getString("title") ?: "",
-                    type = doc.getString("type") ?: "flat",
-                    price = doc.getLong("price") ?: 0L,
-                    location = doc.getString("location") ?: "",
-                    area = doc.getString("area") ?: "",
-                    description = doc.getString("description") ?: "",
-                    imageUrls = (doc.get("imageUrls") as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
-                    facingDirection = doc.getString("vastu.facingDirection"),
-                    entranceDirection = doc.getString("vastu.entranceDirection"),
-                    isVastuCompliant = doc.getBoolean("vastu.isVastuCompliant"),
-                    brokerId = doc.getString("brokerId") ?: ""
-                )
-            } else null
+            val vastuMap = doc.get("vastu", Map::class.java)
+            PropertyDto(
+                id = doc.id,
+                title = doc.get("title", String::class.java) ?: "",
+                type = doc.get("type", String::class.java) ?: "flat",
+                price = doc.get("price", Long::class.java) ?: 0L,
+                location = doc.get("location", String::class.java) ?: "",
+                area = doc.get("area", String::class.java) ?: "",
+                description = doc.get("description", String::class.java) ?: "",
+                imageUrls = (doc.get("imageUrls", List::class.java) as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
+                facingDirection = (vastuMap as? Map<*, *>)?.get("facingDirection") as? String,
+                entranceDirection = (vastuMap as? Map<*, *>)?.get("entranceDirection") as? String,
+                isVastuCompliant = (vastuMap as? Map<*, *>)?.get("isVastuCompliant") as? Boolean,
+                brokerId = doc.get("brokerId", String::class.java) ?: "",
+                latitude = doc.get("latitude", Double::class.java),
+                longitude = doc.get("longitude", Double::class.java),
+                bedrooms = (doc.get("bedrooms", Long::class.java) ?: 0L).toInt(),
+                bathrooms = (doc.get("bathrooms", Long::class.java) ?: 0L).toInt(),
+                bhk = doc.get("bhk", String::class.java) ?: "",
+                furnished = doc.get("furnished", String::class.java) ?: "",
+                amenities = (doc.get("amenities", List::class.java) as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
+                createdAt = doc.get("createdAt", Long::class.java) ?: 0L
+            )
         } catch (e: Exception) {
             null
         }
     }
 
+    private fun toBrokerDto(doc: DocumentSnapshot): BrokerDto {
+        return BrokerDto(
+            id = doc.id,
+            name = doc.get("name", String::class.java) ?: "",
+            phoneNumber = doc.get("phoneNumber", String::class.java) ?: "",
+            photoUrl = doc.get("photoUrl", String::class.java) ?: "",
+            rating = doc.get("rating", Double::class.java) ?: 0.0,
+            reviewCount = (doc.get("reviewCount", Long::class.java) ?: 0L).toInt(),
+            specialty = doc.get("specialty", String::class.java) ?: "",
+            bio = doc.get("bio", String::class.java) ?: "",
+            activeListings = (doc.get("activeListings", Long::class.java) ?: 0L).toInt()
+        )
+    }
+
+    fun getProperties(): Flow<List<PropertyDto>> {
+        return firestore.collection("properties")
+            .snapshots()
+            .map { snapshot ->
+                val dtos = snapshot.documents.mapNotNull { toPropertyDto(it) }
+                if (dtos.isEmpty()) getLocalProperties() else dtos
+            }
+    }
+
+    fun getBrokers(): Flow<List<BrokerDto>> {
+        return firestore.collection("brokers")
+            .snapshots()
+            .map { snapshot ->
+                val dtos = snapshot.documents.map { toBrokerDto(it) }
+                if (dtos.isEmpty()) getLocalBrokers() else dtos
+            }
+    }
+
     suspend fun getBrokerById(id: String): BrokerDto? {
         return try {
             val doc = firestore.collection("brokers").document(id).get().await()
-            if (doc.exists()) {
-                BrokerDto(
-                    id = doc.id,
-                    name = doc.getString("name") ?: "",
-                    phoneNumber = doc.getString("phoneNumber") ?: ""
-                )
-            } else null
+            if (doc.exists()) toBrokerDto(doc) else getLocalBrokers().find { it.id == id }
         } catch (e: Exception) {
-            null
+            getLocalBrokers().find { it.id == id }
+        }
+    }
+
+    fun getPropertiesByBrokerId(brokerId: String): Flow<List<PropertyDto>> {
+        return firestore.collection("properties")
+            .whereEqualTo("brokerId", brokerId)
+            .snapshots()
+            .map { snapshot ->
+                snapshot.documents.mapNotNull { toPropertyDto(it) }
+            }
+    }
+
+    suspend fun getPropertiesPage(
+        pageSize: Int,
+        lastDocument: DocumentSnapshot? = null
+    ): PaginatedResult {
+        return try {
+            var query = firestore.collection("properties")
+                .orderBy("createdAt")
+                .limit(pageSize.toLong())
+
+            if (lastDocument != null) {
+                query = query.startAfter(lastDocument)
+            }
+
+            val snapshot = query.get().await()
+            val lastDoc = if (snapshot.documents.isNotEmpty()) {
+                snapshot.documents.last()
+            } else null
+
+            val properties = snapshot.documents.mapNotNull { toPropertyDto(it) }
+
+            if (properties.isEmpty() && lastDocument == null) {
+                PaginatedResult(getLocalProperties(), null)
+            } else {
+                PaginatedResult(properties, lastDoc)
+            }
+        } catch (e: Exception) {
+            if (lastDocument == null) {
+                PaginatedResult(getLocalProperties(), null)
+            } else {
+                PaginatedResult(emptyList(), null)
+            }
+        }
+    }
+
+    suspend fun getPropertyById(id: String): PropertyDto? {
+        return try {
+            val doc = firestore.collection("properties").document(id).get().await()
+            if (doc.exists()) toPropertyDto(doc) else getLocalProperties().find { it.id == id }
+        } catch (e: Exception) {
+            getLocalProperties().find { it.id == id }
         }
     }
 
@@ -101,10 +180,10 @@ class FirebaseDataSource @Inject constructor(
             if (doc.exists()) {
                 UserDto(
                     id = doc.id,
-                    phoneNumber = doc.getString("phoneNumber") ?: "",
-                    name = doc.getString("name") ?: "",
-                    userType = doc.getString("userType") ?: "user",
-                    isProfileComplete = doc.getBoolean("isProfileComplete") ?: false
+                    phoneNumber = doc.get("phoneNumber", String::class.java) ?: "",
+                    name = doc.get("name", String::class.java) ?: "",
+                    userType = doc.get("userType", String::class.java) ?: "user",
+                    isProfileComplete = doc.get("isProfileComplete", Boolean::class.java) ?: false
                 )
             } else null
         } catch (e: Exception) {
@@ -121,10 +200,10 @@ class FirebaseDataSource @Inject constructor(
             docs.documents.firstOrNull()?.let { doc ->
                 UserDto(
                     id = doc.id,
-                    phoneNumber = doc.getString("phoneNumber") ?: "",
-                    name = doc.getString("name") ?: "",
-                    userType = doc.getString("userType") ?: "user",
-                    isProfileComplete = doc.getBoolean("isProfileComplete") ?: false
+                    phoneNumber = doc.get("phoneNumber", String::class.java) ?: "",
+                    name = doc.get("name", String::class.java) ?: "",
+                    userType = doc.get("userType", String::class.java) ?: "user",
+                    isProfileComplete = doc.get("isProfileComplete", Boolean::class.java) ?: false
                 )
             }
         } catch (e: Exception) {
@@ -160,7 +239,13 @@ class FirebaseDataSource @Inject constructor(
                     "entranceDirection" to property.entranceDirection,
                     "isVastuCompliant" to property.isVastuCompliant
                 ),
-                "brokerId" to property.brokerId
+                "brokerId" to property.brokerId,
+                "bedrooms" to property.bedrooms,
+                "bathrooms" to property.bathrooms,
+                "bhk" to property.bhk,
+                "furnished" to property.furnished,
+                "amenities" to property.amenities,
+                "createdAt" to (if (property.createdAt > 0) property.createdAt else System.currentTimeMillis())
             )).await()
             true
         } catch (e: Exception) {

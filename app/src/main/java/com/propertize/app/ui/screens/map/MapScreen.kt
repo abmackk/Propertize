@@ -35,14 +35,18 @@ import com.google.maps.android.compose.rememberCameraPositionState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapScreen(
-    onBackClick: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     onPropertyClick: (String) -> Unit,
     viewModel: MapViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
     
+    val defaultLatLng = uiState.propertiesWithLocation.firstOrNull()
+        ?.let { LatLng(it.latitude!!, it.longitude!!) }
+        ?: LatLng(28.6139, 77.2090)
+
     val cameraPositionState = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(LatLng(28.6139, 77.2090), 12f)
+        position = CameraPosition.fromLatLngZoom(defaultLatLng, 12f)
     }
 
     Scaffold(
@@ -50,8 +54,10 @@ fun MapScreen(
             TopAppBar(
                 title = { Text("Map View") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                    if (onBackClick != null) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

@@ -56,7 +56,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BrokerListingsScreen(
-    onBackClick: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     onPropertyClick: (String) -> Unit,
     onBrokerClick: (String) -> Unit = {},
     viewModel: BrokerListingsViewModel = hiltViewModel()
@@ -68,8 +68,10 @@ fun BrokerListingsScreen(
             TopAppBar(
                 title = { Text("Broker Listings") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                    if (onBackClick != null) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

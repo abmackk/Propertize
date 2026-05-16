@@ -1,5 +1,6 @@
 package com.propertize.app.data.model
 
+import com.propertize.app.domain.model.FurnishedStatus
 import com.propertize.app.domain.model.Property
 import com.propertize.app.domain.model.PropertyType
 import com.propertize.app.domain.model.VastuDetails
@@ -16,7 +17,15 @@ data class PropertyDto(
     val facingDirection: String? = null,
     val entranceDirection: String? = null,
     val isVastuCompliant: Boolean? = null,
-    val brokerId: String = ""
+    val brokerId: String = "",
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val bedrooms: Int = 0,
+    val bathrooms: Int = 0,
+    val bhk: String = "",
+    val furnished: String = "",
+    val amenities: List<String> = emptyList(),
+    val createdAt: Long = 0L
 ) {
     fun toDomain(): Property {
         return Property(
@@ -35,7 +44,15 @@ data class PropertyDto(
                     isVastuCompliant = isVastuCompliant ?: false
                 )
             } else null,
-            brokerId = brokerId
+            brokerId = brokerId,
+            latitude = latitude,
+            longitude = longitude,
+            bedrooms = bedrooms,
+            bathrooms = bathrooms,
+            bhk = bhk,
+            furnished = FurnishedStatus.entries.find { it.name.equals(furnished, ignoreCase = true) } ?: FurnishedStatus.UNFURNISHED,
+            amenities = amenities,
+            createdAt = createdAt
         )
     }
 
@@ -53,7 +70,15 @@ data class PropertyDto(
                 facingDirection = domain.vastu?.facingDirection,
                 entranceDirection = domain.vastu?.entranceDirection,
                 isVastuCompliant = domain.vastu?.isVastuCompliant,
-                brokerId = domain.brokerId
+                brokerId = domain.brokerId,
+                latitude = domain.latitude,
+                longitude = domain.longitude,
+                bedrooms = domain.bedrooms,
+                bathrooms = domain.bathrooms,
+                bhk = domain.bhk,
+                furnished = domain.furnished.name,
+                amenities = domain.amenities,
+                createdAt = domain.createdAt
             )
         }
     }

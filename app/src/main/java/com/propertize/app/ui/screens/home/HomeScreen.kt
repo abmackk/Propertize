@@ -48,6 +48,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.propertize.app.domain.model.PropertyType
+import com.propertize.app.ui.components.ErrorStateView
+import com.propertize.app.ui.components.NetworkStatusBanner
 import com.propertize.app.ui.components.PropertyCard
 import java.text.NumberFormat
 import java.util.Locale
@@ -59,6 +61,7 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val isOffline by viewModel.isOffline.collectAsState()
     val sheetState = rememberModalBottomSheetState()
 
     Scaffold(
@@ -100,6 +103,7 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
+            NetworkStatusBanner(isOffline = isOffline)
             SearchBar(
                 query = uiState.searchQuery,
                 onQueryChange = viewModel::onSearchQueryChange,
@@ -119,6 +123,11 @@ fun HomeScreen(
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
+            } else if (uiState.filteredProperties.isEmpty() && uiState.properties.isEmpty()) {
+                ErrorStateView(
+                    message = "Unable to load properties",
+                    onRetry = { viewModel.retryLoad() }
+                )
             } else if (uiState.filteredProperties.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -149,9 +158,17 @@ fun HomeScreen(
                     minPrice = uiState.minPrice,
                     maxPrice = uiState.maxPrice,
                     vastuOnly = uiState.vastuOnly,
+                    furnishedOnly = uiState.furnishedOnly,
+                    newConstructionOnly = uiState.newConstructionOnly,
+                    bhkType = uiState.bhkType,
+                    bathrooms = uiState.bathrooms,
                     onLocationChange = viewModel::onLocationFilterChange,
                     onPriceRangeChange = viewModel::onPriceRangeChange,
                     onVastuChange = viewModel::onVastuOnlyChange,
+                    onFurnishedChange = viewModel::onFurnishedChange,
+                    onNewConstructionChange = viewModel::onNewConstructionChange,
+                    onBhkTypeChange = viewModel::onBhkTypeChange,
+                    onBathroomsChange = viewModel::onBathroomsChange,
                     onClearFilters = viewModel::clearFilters,
                     onApply = { viewModel.onShowFilterSheet(false) }
                 )
@@ -198,7 +215,25 @@ fun PropertyTypeChips(selectedType: PropertyType?, onTypeSelected: (PropertyType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FilterBottomSheetContent(location: String, minPrice: Long, maxPrice: Long, vastuOnly: Boolean, onLocationChange: (String) -> Unit, onPriceRangeChange: (Long, Long) -> Unit, onVastuChange: (Boolean) -> Unit, onClearFilters: () -> Unit, onApply: () -> Unit) {
+fun FilterBottomSheetContent(
+    location: String,
+    minPrice: Long,
+    maxPrice: Long,
+    vastuOnly: Boolean,
+    furnishedOnly: Boolean,
+    newConstructionOnly: Boolean,
+    bhkType: String?,
+    bathrooms: Int?,
+    onLocationChange: (String) -> Unit,
+    onPriceRangeChange: (Long, Long) -> Unit,
+    onVastuChange: (Boolean) -> Unit,
+    onFurnishedChange: (Boolean) -> Unit,
+    onNewConstructionChange: (Boolean) -> Unit,
+    onBhkTypeChange: (String?) -> Unit,
+    onBathroomsChange: (Int?) -> Unit,
+    onClearFilters: () -> Unit,
+    onApply: () -> Unit
+) {
     var priceRange by remember { mutableStateOf(minPrice.toFloat()..maxPrice.toFloat()) }
     Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
         Text("Filters", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -218,17 +253,18 @@ fun FilterBottomSheetContent(location: String, minPrice: Long, maxPrice: Long, v
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = vastuOnly, onClick = { onVastuChange(!vastuOnly) }, label = { Text("Vastu") },
                 colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary))
-            FilterChip(selected = false, onClick = { }, label = { Text("Furnished") },
+            FilterChip(selected = furnishedOnly, onClick = { onFurnishedChange(!furnishedOnly) }, label = { Text("Furnished") },
                 colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary))
-            FilterChip(selected = false, onClick = { }, label = { Text("New Construction") },
+            FilterChip(selected = newConstructionOnly, onClick = { onNewConstructionChange(!newConstructionOnly) }, label = { Text("New Construction") },
                 colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary))
         }
         Spacer(modifier = Modifier.height(16.dp))
         Text("BHK Type", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("1", "2", "3", "4+").forEach { bhk ->
-                FilterChip(selected = false, onClick = { }, label = { Text("${bhk}BHK") },
+            listOf("1" to "1BHK", "2" to "2BHK", "3" to "3BHK", "4+" to "4+BHK").forEach { (key, label) ->
+                val isSelected = bhkType == key
+                FilterChip(selected = isSelected, onClick = { onBhkTypeChange(if (isSelected) null else key) }, label = { Text(label) },
                     colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary))
             }
         }
@@ -236,8 +272,9 @@ fun FilterBottomSheetContent(location: String, minPrice: Long, maxPrice: Long, v
         Text("Bathrooms", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("1", "2", "3+").forEach { bath ->
-                FilterChip(selected = false, onClick = { }, label = { Text("${bath}") },
+            listOf(1 to "1", 2 to "2", 3 to "3+").forEach { (value, label) ->
+                val isSelected = bathrooms == value
+                FilterChip(selected = isSelected, onClick = { onBathroomsChange(if (isSelected) null else value) }, label = { Text(label) },
                     colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary))
             }
         }

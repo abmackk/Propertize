@@ -28,24 +28,16 @@ class BrokerListingsViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _selectedBroker = MutableStateFlow<Broker?>(null)
-    private val _allBrokers = MutableStateFlow<List<Broker>>(emptyList())
 
     val uiState: StateFlow<BrokerListingsUiState> = combine(
         propertyRepository.getProperties(),
+        brokerRepository.getAllBrokers(),
         _selectedBroker
-    ) { properties, selected ->
+    ) { properties, brokers, selected ->
         val brokerProperties = properties.groupBy { it.brokerId }
 
         BrokerListingsUiState(
-            brokers = properties.mapNotNull { it.brokerId }
-                .distinct()
-                .mapNotNull { brokerId ->
-                    Broker(
-                        id = brokerId,
-                        name = "Broker $brokerId",
-                        phoneNumber = ""
-                    )
-                },
+            brokers = brokers,
             brokerProperties = brokerProperties,
             selectedBroker = selected,
             isLoading = false
@@ -55,10 +47,6 @@ class BrokerListingsViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = BrokerListingsUiState()
     )
-
-    fun loadBrokers(brokers: List<Broker>) {
-        _allBrokers.value = brokers
-    }
 
     fun selectBroker(broker: Broker?) {
         _selectedBroker.value = broker

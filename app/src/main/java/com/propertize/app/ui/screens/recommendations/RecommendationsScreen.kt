@@ -41,7 +41,7 @@ import com.propertize.app.ui.components.PropertyCard
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecommendationsScreen(
-    onBackClick: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     onPropertyClick: (String) -> Unit,
     viewModel: RecommendationsViewModel = hiltViewModel()
 ) {
@@ -52,8 +52,10 @@ fun RecommendationsScreen(
             TopAppBar(
                 title = { Text("Recommended For You") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                    if (onBackClick != null) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

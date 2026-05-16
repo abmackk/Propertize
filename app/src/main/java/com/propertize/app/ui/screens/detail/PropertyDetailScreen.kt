@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -80,6 +81,7 @@ import java.util.Locale
 fun PropertyDetailScreen(
     propertyId: String,
     onBackClick: () -> Unit,
+    onCalculatorClick: ((Long) -> Unit)? = null,
     viewModel: PropertyDetailViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -274,6 +276,19 @@ fun PropertyDetailScreen(
                             Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text("Send Inquiry")
+                        }
+                    }
+
+                    if (onCalculatorClick != null) {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = { onCalculatorClick(property.price) },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.Default.Calculate, contentDescription = null)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Calculate EMI for this property")
                         }
                     }
 

@@ -2,8 +2,11 @@ package com.propertize.app.ui.screens.addproperty
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.propertize.app.data.firebase.FirebaseDataSource
-import com.propertize.app.data.model.PropertyDto
+import com.propertize.app.domain.model.Property
+import com.propertize.app.domain.model.PropertyType
+import com.propertize.app.domain.model.VastuDetails
+import com.propertize.app.domain.repository.PropertyRepository
+import com.propertize.app.domain.repository.UserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +22,8 @@ data class AddPropertyUiState(
 
 @HiltViewModel
 class AddPropertyViewModel @Inject constructor(
-    private val firebaseDataSource: FirebaseDataSource
+    private val propertyRepository: PropertyRepository,
+    private val userRepository: UserRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddPropertyUiState())
@@ -35,27 +39,34 @@ class AddPropertyViewModel @Inject constructor(
         facingDirection: String?,
         entranceDirection: String?,
         isVastuCompliant: Boolean,
-        imageUrls: List<String>,
-        brokerId: String
+        imageUrls: List<String>
     ) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
-                val property = PropertyDto(
+                val brokerId = userRepository.getCurrentUserId()
+                val type = PropertyType.entries.find { it.name == propertyType } ?: PropertyType.FLAT
+                val vastu = if (facingDirection != null || entranceDirection != null) {
+                    VastuDetails(
+                        facingDirection = facingDirection ?: "",
+                        entranceDirection = entranceDirection ?: "",
+                        isVastuCompliant = isVastuCompliant
+                    )
+                } else null
+
+                val property = Property(
                     id = "",
                     title = title,
-                    type = propertyType,
+                    type = type,
                     price = price,
                     location = location,
                     area = area,
                     description = description,
                     imageUrls = imageUrls,
-                    facingDirection = facingDirection,
-                    entranceDirection = entranceDirection,
-                    isVastuCompliant = isVastuCompliant,
+                    vastu = vastu,
                     brokerId = brokerId
                 )
-                val success = firebaseDataSource.addProperty(property)
+                val success = propertyRepository.addProperty(property)
                 if (success) {
                     _uiState.value = _uiState.value.copy(isLoading = false, isSuccess = true)
                 } else {

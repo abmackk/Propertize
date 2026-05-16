@@ -12,7 +12,24 @@ const brokers = [
   { id: "broker2", name: "Priya Verma", phoneNumber: "+919876543211" },
   { id: "broker3", name: "Amit Patel", phoneNumber: "+919876543212" },
   { id: "broker4", name: "Sneha Gupta", phoneNumber: "+919876543213" },
-  { id: "broker5", name: "Vikram Singh", phoneNumber: "+919876543214" }
+  { id: "broker5", name: "Vikram Singh", phoneNumber: "+919876543214" },
+  { id: "broker6", name: "Neha Joshi", phoneNumber: "+919876543215" },
+  { id: "broker7", name: "Rahul Deshmukh", phoneNumber: "+919876543216" },
+  { id: "broker8", name: "Kavita Nair", phoneNumber: "+919876543217" },
+  { id: "broker9", name: "Suresh Iyer", phoneNumber: "+919876543218" },
+  { id: "broker10", name: "Pooja Thakur", phoneNumber: "+919876543219" },
+  { id: "broker11", name: "Manish Agrawal", phoneNumber: "+919876543220" },
+  { id: "broker12", name: "Anjali Pandey", phoneNumber: "+919876543221" },
+  { id: "broker13", name: "Deepak Shukla", phoneNumber: "+919876543222" },
+  { id: "broker14", name: "Ritu Mishra", phoneNumber: "+919876543223" },
+  { id: "broker15", name: "Sanjay Tiwari", phoneNumber: "+919876543224" },
+  { id: "broker16", name: "Meena Kulkarni", phoneNumber: "+919876543225" },
+  { id: "broker17", name: "Anil Gore", phoneNumber: "+919876543226" },
+  { id: "broker18", name: "Shweta Bhatt", phoneNumber: "+919876543227" },
+  { id: "broker19", name: "Prakash Jadhav", phoneNumber: "+919876543228" },
+  { id: "broker20", name: "Sakshi Chavan", phoneNumber: "+919876543229" },
+  { id: "broker21", name: "Rohit Kulkarni", phoneNumber: "+919876543230" },
+  { id: "broker22", name: "Swati Deshpande", phoneNumber: "+919876543231" }
 ];
 
 const properties = [
@@ -134,6 +151,126 @@ const properties = [
     description: "Industrial plot in MIDC.",
     imageUrls: ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"],
     vastu: { facingDirection: "North", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker5"
+  },
+  {
+    id: "prop16", title: "Garden Flat with Balcony in Hanuman Nagar", type: "flat", price: 3200000,
+    location: "Hanuman Nagar, Nagpur", area: "700 sq ft",
+    description: "2BHK flat with large balcony. Garden view, peaceful location.",
+    imageUrls: ["https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"],
+    vastu: { facingDirection: "South", entranceDirection: "South-East", isVastuCompliant: true },
+    brokerId: "broker1"
+  },
+  {
+    id: "prop17", title: "Heritage Bungalow in Itwari", type: "house", price: 9500000,
+    location: "Itwari, Nagpur", area: "2000 sq ft",
+    description: "Beautiful heritage style bungalow. 4 bedrooms, large compound.",
+    imageUrls: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"],
+    vastu: { facingDirection: "East", entranceDirection: "East", isVastuCompliant: true },
+    brokerId: "broker2"
+  },
+  {
+    id: "prop18", title: "Corner Plot in Pratap Nagar", type: "plot", price: 3800000,
+    location: "Pratap Nagar, Nagpur", area: "1800 sq ft",
+    description: "Prime corner plot in developed area. Road on two sides.",
+    imageUrls: ["https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"],
+    vastu: { facingDirection: "North", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker3"
+  },
+  {
+    id: "prop19", title: "Luxury Flat in Mahalaxmi Nagar", type: "flat", price: 7500000,
+    location: "Mahalaxmi Nagar, Nagpur", area: "1800 sq ft",
+    description: "Fully furnished 3BHK. Housekeeping, security, gym included.",
+    imageUrls: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"],
+    vastu: { facingDirection: "North", entranceDirection: "North-East", isVastuCompliant: true },
+    brokerId: "broker4"
+  },
+  {
+    id: "prop20", title: "Weekend Home near Ramtek", type: "house", price: 4500000,
+    location: "Ramtek, Nagpur", area: "1200 sq ft",
+    description: "Cozy weekend home near Ramtek. 2 bedrooms, peaceful environment.",
+    imageUrls: ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"],
+    vastu: { facingDirection: "East", entranceDirection: "East", isVastuCompliant: true },
+    brokerId: "broker5"
+  },
+  {
+    id: "prop21", title: "Commercial Plot in Hingna MIDC", type: "plot", price: 18000000,
+    location: "Hingna MIDC, Nagpur", area: "4000 sq ft",
+    description: "Commercial plot near MIDC. High demand for industrial use.",
+    imageUrls: ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"],
+    vastu: { facingDirection: "East", entranceDirection: "East", isVastuCompliant: true },
+    brokerId: "broker1"
+  },
+  {
+    id: "prop22", title: "1BHK Near Medical College", type: "flat", price: 1500000,
+    location: "Medical Square, Nagpur", area: "400 sq ft",
+    description: "Affordable 1BHK near Medical College. Good for students and doctors.",
+    imageUrls: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"],
+    vastu: { facingDirection: "North", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker2"
+  },
+  {
+    id: "prop23", title: "Triplex House in Besa", type: "house", price: 18000000,
+    location: "Besa, Nagpur", area: "3200 sq ft",
+    description: "Premium triplex with terrace. 5 bedrooms, home office.",
+    imageUrls: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"],
+    vastu: { facingDirection: "North", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker3"
+  },
+  {
+    id: "prop24", title: "School Building Plot in Wadi", type: "plot", price: 8000000,
+    location: "Wadi, Nagpur", area: "1 acre",
+    description: "Commercial plot perfect for school. Near residential area.",
+    imageUrls: ["https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"],
+    vastu: { facingDirection: "East", entranceDirection: "East", isVastuCompliant: true },
+    brokerId: "broker4"
+  },
+  {
+    id: "prop25", title: "Semi Furnished 2BHK in Padole Nagar", type: "flat", price: 3200000,
+    location: "Padole Nagar, Nagpur", area: "850 sq ft",
+    description: "Semi furnished flat. Modular kitchen, wardrobes included.",
+    imageUrls: ["https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"],
+    vastu: { facingDirection: "West", entranceDirection: "South-West", isVastuCompliant: false },
+    brokerId: "broker5"
+  },
+  {
+    id: "prop26", title: "Luxury Villa with Garden in Nehru Nagar", type: "house", price: 25000000,
+    location: "Nehru Nagar, Nagpur", area: "4000 sq ft",
+    description: "Ultra luxury villa with private garden, 5 bedrooms.",
+    imageUrls: ["https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"],
+    vastu: { facingDirection: "East", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker1"
+  },
+  {
+    id: "prop27", title: "PG Building in Seminary Hills", type: "plot", price: 9000000,
+    location: "Seminary Hills, Nagpur", area: "2000 sq ft",
+    description: "Ideal for PG/accommodation business. 10 rooms approved.",
+    imageUrls: ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"],
+    vastu: { facingDirection: "North", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker2"
+  },
+  {
+    id: "prop28", title: "Ready to Move 3BHK in Wardha Road", type: "flat", price: 5500000,
+    location: "Wardha Road, Nagpur", area: "1200 sq ft",
+    description: "Ready to move 3BHK. New construction, false ceiling.",
+    imageUrls: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"],
+    vastu: { facingDirection: "East", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker3"
+  },
+  {
+    id: "prop29", title: "Affordable Plot in Koradi", type: "plot", price: 1200000,
+    location: "Koradi, Nagpur", area: "1000 sq ft",
+    description: "Very affordable plot in developing area.",
+    imageUrls: ["https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"],
+    vastu: { facingDirection: "North", entranceDirection: "North", isVastuCompliant: true },
+    brokerId: "broker4"
+  },
+  {
+    id: "prop30", title: "Co-op Housing Society Flat in MIDC", type: "flat", price: 2800000,
+    location: "MIDC, Nagpur", area: "650 sq ft",
+    description: "1BHK in cooperative housing society. Good maintenance.",
+    imageUrls: ["https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"],
+    vastu: { facingDirection: "West", entranceDirection: "South-West", isVastuCompliant: false },
     brokerId: "broker5"
   }
 ];

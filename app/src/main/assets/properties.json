@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "prop1",
+    "title": "Luxury 3BHK Flat in Civil Lines",
+    "type": "flat",
+    "price": 8500000,
+    "location": "Civil Lines, Nagpur",
+    "area": "1450 sq ft",
+    "description": "Beautiful 3 bedroom apartment in premium society. 24/7 security, parking, near Airport.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1487,
+    "longitude": 79.0893
+  },
+  {
+    "id": "prop2",
+    "title": "Residential Plot in Jamtha",
+    "type": "plot",
+    "price": 4500000,
+    "location": "Jamtha, Nagpur",
+    "area": "2400 sq ft",
+    "description": "Prime residential plot in Jamtha. Clear title, all utilities available. East facing.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.0858,
+    "longitude": 79.0879
+  },
+  {
+    "id": "prop3",
+    "title": "Spacious Independent House in Dharampeth",
+    "type": "house",
+    "price": 15000000,
+    "location": "Dharampeth, Nagpur",
+    "area": "3200 sq ft",
+    "description": "Double story independent house with 4 bedrooms, spacious living room, modular kitchen.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-East",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1344,
+    "longitude": 79.0766
+  },
+  {
+    "id": "prop4",
+    "title": "Modern 2BHK Flat in Laxmi Nagar",
+    "type": "flat",
+    "price": 4200000,
+    "location": "Laxmi Nagar, Nagpur",
+    "area": "980 sq ft",
+    "description": "Affordable 2BHK in prime location. Good ventilation, near railway station.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "North",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker1",
+    "latitude": 21.136,
+    "longitude": 79.0961
+  },
+  {
+    "id": "prop5",
+    "title": "Commercial Plot on Amravati Road",
+    "type": "plot",
+    "price": 12000000,
+    "location": "Amravati Road, Nagpur",
+    "area": "2500 sq ft",
+    "description": "Excellent commercial plot on main road. High footfall area, ideal for shop or office.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1256,
+    "longitude": 79.1012
+  },
+  {
+    "id": "prop6",
+    "title": "Cozy 4BHK Villa in Ramdaspeth",
+    "type": "house",
+    "price": 18000000,
+    "location": "Ramdaspeth, Nagpur",
+    "area": "2800 sq ft",
+    "description": "Elegant villa in premium society. Clubhouse access, 24/7 security.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1379,
+    "longitude": 79.0826
+  },
+  {
+    "id": "prop7",
+    "title": "Budget 1BHK Flat in Manewada",
+    "type": "flat",
+    "price": 1800000,
+    "location": "Manewada, Nagpur",
+    "area": "450 sq ft",
+    "description": "Affordable 1BHK flat for first-time buyers. Good connectivity to city center.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-West",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1098,
+    "longitude": 79.1051
+  },
+  {
+    "id": "prop8",
+    "title": "Agricultural Land in Kamptee Road",
+    "type": "plot",
+    "price": 3500000,
+    "location": "Kamptee Road, Nagpur",
+    "area": "2 acres",
+    "description": "Fertile agricultural land with water connection. Suitable for farming or future development.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.2252,
+    "longitude": 79.1879
+  },
+  {
+    "id": "prop9",
+    "title": "Penthouse with City View in Sadar",
+    "type": "flat",
+    "price": 15000000,
+    "location": "Sadar, Nagpur",
+    "area": "2500 sq ft",
+    "description": "Stunning penthouse with panoramic city views. Private terrace, 4 bedrooms.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "South-West",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1523,
+    "longitude": 79.0845
+  },
+  {
+    "id": "prop10",
+    "title": "Row House in Godhni",
+    "type": "house",
+    "price": 8500000,
+    "location": "Godhni, Nagpur",
+    "area": "1800 sq ft",
+    "description": "Beautiful row house in gated community. 3 floors, private parking.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.1699,
+    "longitude": 79.058
+  },
+  {
+    "id": "prop11",
+    "title": "Studio Apartment in Seminary Hills",
+    "type": "flat",
+    "price": 2500000,
+    "location": "Seminary Hills, Nagpur",
+    "area": "350 sq ft",
+    "description": "Compact studio apartment perfect for young professionals. Fully furnished.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1401,
+    "longitude": 79.0731
+  },
+  {
+    "id": "prop12",
+    "title": "Farm House with Orchard in Khapri",
+    "type": "plot",
+    "price": 8000000,
+    "location": "Khapri, Nagpur",
+    "area": "3 acres",
+    "description": "Luxury farm house with fruit orchard. Guest house, and large compound.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1099,
+    "longitude": 79.1183
+  },
+  {
+    "id": "prop13",
+    "title": "Duplex Apartment in Shantinagar",
+    "type": "flat",
+    "price": 6500000,
+    "location": "Shantinagar, Nagpur",
+    "area": "1600 sq ft",
+    "description": "Elegant duplex with 3 bedrooms. Modular kitchen, kids play area.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600566753190-17f31ba6753a?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1385,
+    "longitude": 79.0936
+  },
+  {
+    "id": "prop14",
+    "title": "Independent Bungalow in Sitabuldi",
+    "type": "house",
+    "price": 22000000,
+    "location": "Sitabuldi, Nagpur",
+    "area": "3500 sq ft",
+    "description": "Stunning bungalow in prime location. 5 bedrooms, large compound, servant quarter.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "West",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker4",
+    "latitude": 21.148,
+    "longitude": 79.0831
+  },
+  {
+    "id": "prop15",
+    "title": "Industrial Plot in Butibori",
+    "type": "plot",
+    "price": 15000000,
+    "location": "Butibori MIDC, Nagpur",
+    "area": "5000 sq ft",
+    "description": "Industrial plot in MIDC. Heavy load capacity, power available.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.033,
+    "longitude": 79.0961
+  },
+  {
+    "id": "prop16",
+    "title": "Garden Flat with Balcony in Hanuman Nagar",
+    "type": "flat",
+    "price": 3200000,
+    "location": "Hanuman Nagar, Nagpur",
+    "area": "700 sq ft",
+    "description": "2BHK flat with large balcony. Garden view, peaceful location.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1432,
+    "longitude": 79.0898
+  },
+  {
+    "id": "prop17",
+    "title": "Heritage Bungalow in Itwari",
+    "type": "house",
+    "price": 9500000,
+    "location": "Itwari, Nagpur",
+    "area": "2000 sq ft",
+    "description": "Beautiful heritage style bungalow. 4 bedrooms, large compound.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1541,
+    "longitude": 79.095
+  },
+  {
+    "id": "prop18",
+    "title": "Corner Plot in Pratap Nagar",
+    "type": "plot",
+    "price": 3800000,
+    "location": "Pratap Nagar, Nagpur",
+    "area": "1800 sq ft",
+    "description": "Prime corner plot in developed area. Road on two sides, clear title.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1191,
+    "longitude": 79.0818
+  },
+  {
+    "id": "prop19",
+    "title": "Luxury Flat in Mahalaxmi Nagar",
+    "type": "flat",
+    "price": 7500000,
+    "location": "Mahalaxmi Nagar, Nagpur",
+    "area": "1800 sq ft",
+    "description": "Fully furnished 3BHK. Housekeeping, security, gym included.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1341,
+    "longitude": 79.0978
+  },
+  {
+    "id": "prop20",
+    "title": "Weekend Home near Ramtek",
+    "type": "house",
+    "price": 4500000,
+    "location": "Ramtek, Nagpur",
+    "area": "1200 sq ft",
+    "description": "Cozy weekend home near Ramtek. 2 bedrooms, peaceful environment.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.397,
+    "longitude": 79.3266
+  },
+  {
+    "id": "prop21",
+    "title": "Commercial Plot in Hingna MIDC",
+    "type": "plot",
+    "price": 18000000,
+    "location": "Hingna MIDC, Nagpur",
+    "area": "4000 sq ft",
+    "description": "Commercial plot near MIDC. High demand for industrial use.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.0919,
+    "longitude": 79.0513
+  },
+  {
+    "id": "prop22",
+    "title": "1BHK Near Medical College",
+    "type": "flat",
+    "price": 1500000,
+    "location": "Medical Square, Nagpur",
+    "area": "400 sq ft",
+    "description": "Affordable 1BHK near Medical College. Good for students and doctors.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1474,
+    "longitude": 79.0908
+  },
+  {
+    "id": "prop23",
+    "title": "Triplex House in Besa",
+    "type": "house",
+    "price": 18000000,
+    "location": "Besa, Nagpur",
+    "area": "3200 sq ft",
+    "description": "Premium triplex with terrace. 5 bedrooms, home office, servant quarter.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.0833,
+    "longitude": 79.065
+  },
+  {
+    "id": "prop24",
+    "title": "School Building Plot in Wadi",
+    "type": "plot",
+    "price": 8000000,
+    "location": "Wadi, Nagpur",
+    "area": "1 acre",
+    "description": "Commercial plot perfect for school. Near residential area, main road.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1532,
+    "longitude": 79.1102
+  },
+  {
+    "id": "prop25",
+    "title": "Semi Furnished 2BHK in Padole Nagar",
+    "type": "flat",
+    "price": 3200000,
+    "location": "Padole Nagar, Nagpur",
+    "area": "850 sq ft",
+    "description": "Semi furnished flat. Modular kitchen, wardrobes included.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "South-West",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker5",
+    "latitude": 21.1376,
+    "longitude": 79.0961
+  },
+  {
+    "id": "prop26",
+    "title": "Luxury Villa with Garden in Nehru Nagar",
+    "type": "house",
+    "price": 25000000,
+    "location": "Nehru Nagar, Nagpur",
+    "area": "4000 sq ft",
+    "description": "Ultra luxury villa with private garden, 5 bedrooms, home theater.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1404,
+    "longitude": 79.0789
+  },
+  {
+    "id": "prop27",
+    "title": "PG Building in Seminary Hills",
+    "type": "plot",
+    "price": 9000000,
+    "location": "Seminary Hills, Nagpur",
+    "area": "2000 sq ft",
+    "description": "Ideal for PG/accommodation business. 10 rooms, 3 floors approved.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1402,
+    "longitude": 79.0716
+  },
+  {
+    "id": "prop28",
+    "title": "Ready to Move 3BHK in Wardha Road",
+    "type": "flat",
+    "price": 5500000,
+    "location": "Wardha Road, Nagpur",
+    "area": "1200 sq ft",
+    "description": "Ready to move 3BHK. New construction, false ceiling, modular kitchen.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.0817,
+    "longitude": 79.1183
+  },
+  {
+    "id": "prop29",
+    "title": "Affordable Plot in Koradi",
+    "type": "plot",
+    "price": 1200000,
+    "location": "Koradi, Nagpur",
+    "area": "1000 sq ft",
+    "description": "Very affordable plot in developing area. Electricity and water available.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.2367,
+    "longitude": 79.0999
+  },
+  {
+    "id": "prop30",
+    "title": "Co-op Housing Society Flat in MIDC",
+    "type": "flat",
+    "price": 2800000,
+    "location": "MIDC, Nagpur",
+    "area": "650 sq ft",
+    "description": "1BHK in cooperative housing society. Good maintenance, parking.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "South-West",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker5",
+    "latitude": 21.0514,
+    "longitude": 79.0781
+  },
+  {
+    "id": "prop31",
+    "title": "Farm Land in Kalameshwar",
+    "type": "plot",
+    "price": 4500000,
+    "location": "Kalameshwar, Nagpur",
+    "area": "5 acres",
+    "description": "Agricultural land for farming. Water bore, fertile soil.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.2213,
+    "longitude": 79.0517
+  },
+  {
+    "id": "prop32",
+    "title": "Furnished 2BHK in Shankar Nagar",
+    "type": "flat",
+    "price": 4800000,
+    "location": "Shankar Nagar, Nagpur",
+    "area": "950 sq ft",
+    "description": "Fully furnished 2BHK. AC, TV, refrigerator included.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1359,
+    "longitude": 79.0888
+  },
+  {
+    "id": "prop33",
+    "title": "Commercial Shop Space in Cotton Market",
+    "type": "plot",
+    "price": 15000000,
+    "location": "Cotton Market, Nagpur",
+    "area": "800 sq ft",
+    "description": "Premium retail shop in main market. High footfall, great for business.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1494,
+    "longitude": 79.0893
+  },
+  {
+    "id": "prop34",
+    "title": "Junior 2BHK in Nandanvan",
+    "type": "flat",
+    "price": 2200000,
+    "location": "Nandanvan, Nagpur",
+    "area": "600 sq ft",
+    "description": "Affordable 2BHK for first time buyers. Budget friendly location.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1248,
+    "longitude": 79.098
+  },
+  {
+    "id": "prop35",
+    "title": "Luxury Bungalow in Ajni Square",
+    "type": "house",
+    "price": 32000000,
+    "location": "Ajni Square, Nagpur",
+    "area": "5000 sq ft",
+    "description": "Grand bungalow in prime location. 6 bedrooms, 6 bathrooms, lawns.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.1304,
+    "longitude": 79.0851
+  },
+  {
+    "id": "prop36",
+    "title": "Infotech Park Flat in Mihan",
+    "type": "flat",
+    "price": 4500000,
+    "location": "Mihan SEZ, Nagpur",
+    "area": "800 sq ft",
+    "description": "2BHK near IT SEZ. Fully furnished, good for rental.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.0487,
+    "longitude": 79.0385
+  },
+  {
+    "id": "prop37",
+    "title": "Farm Land Investment in Gumthala",
+    "type": "plot",
+    "price": 2000000,
+    "location": "Gumthala, Nagpur",
+    "area": "4 acres",
+    "description": "Agricultural land for investment. Water, electricity available.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1791,
+    "longitude": 79.1204
+  },
+  {
+    "id": "prop38",
+    "title": "Penthouse Suite in Dhantoli",
+    "type": "flat",
+    "price": 12000000,
+    "location": "Dhantoli, Nagpur",
+    "area": "2200 sq ft",
+    "description": "Luxury penthouse with 4 bedrooms. Private terrace, city views.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-West",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.14,
+    "longitude": 79.0853
+  },
+  {
+    "id": "prop39",
+    "title": "Old House for Renovation in Gandhibagh",
+    "type": "house",
+    "price": 2500000,
+    "location": "Gandhibagh, Nagpur",
+    "area": "1000 sq ft",
+    "description": "Old house in prime location. Demolition + rebuild potential.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "South",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1504,
+    "longitude": 79.0886
+  },
+  {
+    "id": "prop40",
+    "title": "Retail Showroom Space in CA Road",
+    "type": "plot",
+    "price": 20000000,
+    "location": "CA Road, Nagpur",
+    "area": "1200 sq ft",
+    "description": "Premium retail showroom. Frontage 30ft, high footfall area.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.1437,
+    "longitude": 79.0863
+  },
+  {
+    "id": "prop41",
+    "title": "Affordable 1BHK in Katol",
+    "type": "flat",
+    "price": 1200000,
+    "location": "Katol, Nagpur",
+    "area": "350 sq ft",
+    "description": "Very affordable 1BHK. Perfect for first home buyers.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.2715,
+    "longitude": 79.0503
+  },
+  {
+    "id": "prop42",
+    "title": "Warehouse Property in Bhandara Road",
+    "type": "plot",
+    "price": 6000000,
+    "location": "Bhandara Road, Nagpur",
+    "area": "8000 sq ft",
+    "description": "Warehouse with office. Loading dock, power backup.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1219,
+    "longitude": 79.1313
+  },
+  {
+    "id": "prop43",
+    "title": "Executive 3BHK in Indora",
+    "type": "flat",
+    "price": 5200000,
+    "location": "Indora, Nagpur",
+    "area": "1300 sq ft",
+    "description": "Premium 3BHK near IT park. Premium amenities, club house.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.116,
+    "longitude": 79.1002
+  },
+  {
+    "id": "prop44",
+    "title": "Budget Plot in Saoner",
+    "type": "plot",
+    "price": 800000,
+    "location": "Saoner, Nagpur",
+    "area": "1000 sq ft",
+    "description": "Very budget plot in developing area. Good future appreciation.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.3782,
+    "longitude": 79.0803
+  },
+  {
+    "id": "prop45",
+    "title": "New Launch 2BHK in Khamba",
+    "type": "flat",
+    "price": 3800000,
+    "location": "Khamba, Nagpur",
+    "area": "850 sq ft",
+    "description": "New launch project. Pre launch pricing, modern amenities.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.161,
+    "longitude": 79.0733
+  },
+  {
+    "id": "prop46",
+    "title": "Vastu Compliant House in Umred",
+    "type": "house",
+    "price": 5500000,
+    "location": "Umred, Nagpur",
+    "area": "1500 sq ft",
+    "description": "3 bedrooms house with vastu compliance. Garden, parking.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1201,
+    "longitude": 79.1805
+  },
+  {
+    "id": "prop47",
+    "title": "Metro Station Plot in Congress Nagar",
+    "type": "plot",
+    "price": 10000000,
+    "location": "Congress Nagar, Nagpur",
+    "area": "1500 sq ft",
+    "description": "Commercial plot near metro station. High rental demand.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1323,
+    "longitude": 79.0814
+  },
+  {
+    "id": "prop48",
+    "title": "PG Purpose House in Futala",
+    "type": "house",
+    "price": 7000000,
+    "location": "Futala, Nagpur",
+    "area": "1800 sq ft",
+    "description": "PG building with 8 rooms. Good rental returns in this area.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1404,
+    "longitude": 79.0759
+  },
+  {
+    "id": "prop49",
+    "title": "Compact Flat in Jaripatka",
+    "type": "flat",
+    "price": 1500000,
+    "location": "Jaripatka, Nagpur",
+    "area": "320 sq ft",
+    "description": "Very compact RK. Perfect for students. Basic amenities.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1457,
+    "longitude": 79.0993
+  },
+  {
+    "id": "prop50",
+    "title": "Luxury Flat near Airport",
+    "type": "flat",
+    "price": 8500000,
+    "location": "Airport Road, Nagpur",
+    "area": "1700 sq ft",
+    "description": "4BHK luxury flat near airport. Premium society, gym, pool.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.0903,
+    "longitude": 79.0455
+  },
+  {
+    "id": "prop51",
+    "title": "Plot in Nag River Area",
+    "type": "plot",
+    "price": 5500000,
+    "location": "Nag River, Nagpur",
+    "area": "2000 sq ft",
+    "description": "Residential plot near Nag River. Developed area, clear title.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1468,
+    "longitude": 79.1009
+  },
+  {
+    "id": "prop52",
+    "title": "Mansion in Civil Lines",
+    "type": "house",
+    "price": 28000000,
+    "location": "Civil Lines, Nagpur",
+    "area": "4500 sq ft",
+    "description": "Grand mansion in civil lines. 7 bedrooms, 6 bathrooms, lawns.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1454,
+    "longitude": 79.0878
+  },
+  {
+    "id": "prop53",
+    "title": "Commercial Plot in Seminary Hills",
+    "type": "plot",
+    "price": 22000000,
+    "location": "Seminary Hills, Nagpur",
+    "area": "1800 sq ft",
+    "description": "Prime commercial plot in prime location. Perfect for clinic or office.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1424,
+    "longitude": 79.0737
+  },
+  {
+    "id": "prop54",
+    "title": "2BHK in Telangkhedi",
+    "type": "flat",
+    "price": 2800000,
+    "location": "Telangkhedi, Nagpur",
+    "area": "720 sq ft",
+    "description": "Affordable 2BHK in quiet locality. Good for family.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1414,
+    "longitude": 79.0738
+  },
+  {
+    "id": "prop55",
+    "title": "Resort Property near Kamptee",
+    "type": "plot",
+    "price": 18000000,
+    "location": "Kamptee, Nagpur",
+    "area": "2 acres",
+    "description": "Commercial resort plot. Great for resort or event venue.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.2245,
+    "longitude": 79.1864
+  },
+  {
+    "id": "prop56",
+    "title": "Office Space in Lokmat Square",
+    "type": "flat",
+    "price": 11000000,
+    "location": "Lokmat Square, Nagpur",
+    "area": "1000 sq ft",
+    "description": "Premium office space in commercial hub. Ready to move.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1436,
+    "longitude": 79.0875
+  },
+  {
+    "id": "prop57",
+    "title": "Farm House in Ramtek Road",
+    "type": "house",
+    "price": 12000000,
+    "location": "Ramtek Road, Nagpur",
+    "area": "2500 sq ft",
+    "description": "Beautiful farm house with nature views. 4 bedrooms, farm land.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.3937,
+    "longitude": 79.3259
+  },
+  {
+    "id": "prop58",
+    "title": "3BHK with Study Room in Gokulpeth",
+    "type": "flat",
+    "price": 6200000,
+    "location": "Gokulpeth, Nagpur",
+    "area": "1350 sq ft",
+    "description": "Spacious 3BHK with dedicated study room. Gated community with club house.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1424,
+    "longitude": 79.0795
+  },
+  {
+    "id": "prop59",
+    "title": "Plot Near Express Highway",
+    "type": "plot",
+    "price": 7200000,
+    "location": "Express Highway, Nagpur",
+    "area": "3000 sq ft",
+    "description": "Prime plot near express highway. Excellent connectivity, suitable for villa.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.0719,
+    "longitude": 79.1098
+  },
+  {
+    "id": "prop60",
+    "title": "Independent Floor in Ganeshpeth",
+    "type": "house",
+    "price": 4800000,
+    "location": "Ganeshpeth, Nagpur",
+    "area": "1100 sq ft",
+    "description": "Ground floor independent house. 2 bedrooms, private entrance, parking.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1493,
+    "longitude": 79.0856
+  },
+  {
+    "id": "prop61",
+    "title": "Budget 2BHK in Kamthi Road",
+    "type": "flat",
+    "price": 2100000,
+    "location": "Kamthi Road, Nagpur",
+    "area": "680 sq ft",
+    "description": "Affordable 2BHK in developing area. Good for investment or first home.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-East",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1615,
+    "longitude": 79.1141
+  },
+  {
+    "id": "prop62",
+    "title": "Premium Plot in Nari Road",
+    "type": "plot",
+    "price": 9500000,
+    "location": "Nari Road, Nagpur",
+    "area": "3600 sq ft",
+    "description": "Premium residential plot in developing corridor. Wide road, clear title.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.1184,
+    "longitude": 79.0646
+  },
+  {
+    "id": "prop63",
+    "title": "Studio near AIIMS",
+    "type": "flat",
+    "price": 1800000,
+    "location": "AIIMS Area, Nagpur",
+    "area": "280 sq ft",
+    "description": "Compact studio near AIIMS. Perfect for medical professionals, fully furnished.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.0988,
+    "longitude": 79.0532
+  },
+  {
+    "id": "prop64",
+    "title": "Luxury Farm House in Pipla",
+    "type": "house",
+    "price": 35000000,
+    "location": "Pipla, Nagpur",
+    "area": "6000 sq ft",
+    "description": "Ultra luxury farmhouse with swimming pool, tennis court, 8 bedrooms.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.0494,
+    "longitude": 79.1312
+  },
+  {
+    "id": "prop65",
+    "title": "Residential Plot in Khamla",
+    "type": "plot",
+    "price": 5800000,
+    "location": "Khamla, Nagpur",
+    "area": "2200 sq ft",
+    "description": "Well-located plot in residential area. Near schools, hospitals, market.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1138,
+    "longitude": 79.0753
+  },
+  {
+    "id": "prop66",
+    "title": "4BHK in Premium Society in Besa",
+    "type": "flat",
+    "price": 9800000,
+    "location": "Besa, Nagpur",
+    "area": "2100 sq ft",
+    "description": "Luxurious 4BHK in premium society. Club house, pool, gym, 24x7 security.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.0864,
+    "longitude": 79.0668
+  },
+  {
+    "id": "prop67",
+    "title": "Old Bungalow for Renovation in Sadar",
+    "type": "house",
+    "price": 11000000,
+    "location": "Sadar, Nagpur",
+    "area": "2200 sq ft",
+    "description": "Heritage bungalow in prime location. Great renovation opportunity.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "West",
+      "entranceDirection": "South-West",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker5",
+    "latitude": 21.1552,
+    "longitude": 79.0834
+  },
+  {
+    "id": "prop68",
+    "title": "Agricultural Plot near Kanhan",
+    "type": "plot",
+    "price": 3200000,
+    "location": "Kanhan, Nagpur",
+    "area": "6 acres",
+    "description": "Agricultural land with borewell. Suitable for organic farming.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1506,
+    "longitude": 79.2201
+  },
+  {
+    "id": "prop69",
+    "title": "Semi Furnished 3BHK in Wardhaman Nagar",
+    "type": "flat",
+    "price": 7200000,
+    "location": "Wardhaman Nagar, Nagpur",
+    "area": "1650 sq ft",
+    "description": "Semi furnished 3BHK with modular kitchen, wardrobes, fans, lights.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker2",
+    "latitude": 21.1397,
+    "longitude": 79.0921
+  },
+  {
+    "id": "prop70",
+    "title": "Commercial Space in Dharampeth",
+    "type": "plot",
+    "price": 28000000,
+    "location": "Dharampeth, Nagpur",
+    "area": "2000 sq ft",
+    "description": "Prime commercial space for office or showroom. High visibility, main road.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1351,
+    "longitude": 79.079
+  },
+  {
+    "id": "prop71",
+    "title": "1BHK Investment Property in Mihan",
+    "type": "flat",
+    "price": 2200000,
+    "location": "Mihan, Nagpur",
+    "area": "450 sq ft",
+    "description": "Great investment property near IT hub. High rental demand.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.0496,
+    "longitude": 79.0394
+  },
+  {
+    "id": "prop72",
+    "title": "Gated Community Villa in Wardha Road",
+    "type": "house",
+    "price": 22000000,
+    "location": "Wardha Road, Nagpur",
+    "area": "3800 sq ft",
+    "description": "Premium villa in gated community. 4 bedrooms, garden, servant quarter.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.0793,
+    "longitude": 79.1191
+  },
+  {
+    "id": "prop73",
+    "title": "Plot in Developing Area in Hingna",
+    "type": "plot",
+    "price": 4200000,
+    "location": "Hingna, Nagpur",
+    "area": "1800 sq ft",
+    "description": "Plot in fast developing area. Good appreciation potential.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.0908,
+    "longitude": 79.0492
+  },
+  {
+    "id": "prop74",
+    "title": "Furnished 1BHK Near Airport",
+    "type": "flat",
+    "price": 3200000,
+    "location": "Airport Road, Nagpur",
+    "area": "550 sq ft",
+    "description": "Fully furnished 1BHK. AC, modular kitchen, washing machine included.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "South",
+      "entranceDirection": "South-East",
+      "isVastuCompliant": false
+    },
+    "brokerId": "broker2",
+    "latitude": 21.0929,
+    "longitude": 79.0454
+  },
+  {
+    "id": "prop75",
+    "title": "Farmhouse Land in Mouda",
+    "type": "plot",
+    "price": 6500000,
+    "location": "Mouda, Nagpur",
+    "area": "8 acres",
+    "description": "Large farmhouse land with water source. Ideal for weekend retreat.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker3",
+    "latitude": 21.1011,
+    "longitude": 79.2017
+  },
+  {
+    "id": "prop76",
+    "title": "Affordable 2BHK in Manish Nagar",
+    "type": "flat",
+    "price": 3500000,
+    "location": "Manish Nagar, Nagpur",
+    "area": "780 sq ft",
+    "description": "Affordable 2BHK in well-connected area. Near market, school, hospital.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North-East",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker4",
+    "latitude": 21.1287,
+    "longitude": 79.0943
+  },
+  {
+    "id": "prop77",
+    "title": "Corner Bungalow in Laxmi Nagar",
+    "type": "house",
+    "price": 16000000,
+    "location": "Laxmi Nagar, Nagpur",
+    "area": "2800 sq ft",
+    "description": "Beautiful corner bungalow with large garden. 4 bedrooms, parking.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "East",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker5",
+    "latitude": 21.136,
+    "longitude": 79.0981
+  },
+  {
+    "id": "prop78",
+    "title": "Commercial Plot on WHC Road",
+    "type": "plot",
+    "price": 16000000,
+    "location": "WHC Road, Nagpur",
+    "area": "3200 sq ft",
+    "description": "Commercial plot on main road. High visibility, suitable for multiplex.",
+    "imageUrls": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    ],
+    "vastu": {
+      "facingDirection": "North",
+      "entranceDirection": "North",
+      "isVastuCompliant": true
+    },
+    "brokerId": "broker1",
+    "latitude": 21.1472,
+    "longitude": 79.0922
+  }
+]

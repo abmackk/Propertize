@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.google.firebase.auth.FirebaseAuth
 import com.propertize.app.data.firebase.FirebaseDataSource
 import com.propertize.app.data.local.LocalStorageManager
 import com.propertize.app.data.model.UserDto
@@ -24,19 +25,13 @@ import org.json.JSONObject
 import java.util.UUID
 import javax.inject.Inject
 
-private val Context.userDataStore by preferencesDataStore(name = "user_prefs")
-private val Context.alertsDataStore by preferencesDataStore(name = "search_alerts")
-private val Context.favoritesDataStore by preferencesDataStore(name = "favorites")
-private val Context.recentDataStore by preferencesDataStore(name = "recent_properties")
-private val Context.settingsDataStore by preferencesDataStore(name = "app_settings")
-private val Context.presetsDataStore by preferencesDataStore(name = "search_presets")
-private val Context.reviewsDataStore by preferencesDataStore(name = "broker_reviews")
-private val Context.locationAlertsDataStore by preferencesDataStore(name = "location_alerts")
+private val Context.appDataStore by preferencesDataStore(name = "propertize_data")
 
 class UserRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val firebaseDataSource: FirebaseDataSource,
-    private val localStorageManager: LocalStorageManager
+    private val localStorageManager: LocalStorageManager,
+    private val auth: FirebaseAuth
 ) : UserRepository {
 
     override suspend fun createUser(user: User): Boolean {
@@ -56,18 +51,18 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getCurrentUserId(): String {
-        return "demo_user"
+        return auth.currentUser?.uid ?: ""
     }
 
     override fun getSearchAlerts(): Flow<List<SearchAlert>> {
-        return context.alertsDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             val alertsJson = prefs[stringPreferencesKey("alerts")] ?: "[]"
             parseAlertsJson(alertsJson)
         }
     }
 
     override suspend fun saveSearchAlert(alert: SearchAlert) {
-        context.alertsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentAlerts = prefs[stringPreferencesKey("alerts")] ?: "[]"
             val alertsList = parseAlertsJson(currentAlerts).toMutableList()
             val existingIndex = alertsList.indexOfFirst { it.id == alert.id }
@@ -81,7 +76,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun deleteSearchAlert(alertId: String) {
-        context.alertsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentAlerts = prefs[stringPreferencesKey("alerts")] ?: "[]"
             val alertsList = parseAlertsJson(currentAlerts).filter { it.id != alertId }
             prefs[stringPreferencesKey("alerts")] = alertsToJson(alertsList)
@@ -89,7 +84,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getFavoriteIds(): Flow<Set<String>> {
-        return context.favoritesDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             val favoritesJson = prefs[stringPreferencesKey("favorites")] ?: "[]"
             try {
                 val array = JSONArray(favoritesJson)
@@ -101,7 +96,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun toggleFavorite(propertyId: String) {
-        context.favoritesDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentFavorites = getFavoriteIds().first().toMutableSet()
             if (currentFavorites.contains(propertyId)) {
                 currentFavorites.remove(propertyId)
@@ -115,7 +110,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getRecentIds(): Flow<Set<String>> {
-        return context.recentDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             val recentJson = prefs[stringPreferencesKey("recent")] ?: "[]"
             try {
                 val array = JSONArray(recentJson)
@@ -127,7 +122,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun addRecentProperty(propertyId: String) {
-        context.recentDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentRecent = getRecentIds().first().toMutableList()
             currentRecent.remove(propertyId)
             currentRecent.add(0, propertyId)
@@ -180,26 +175,26 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getThemeMode(): Flow<Boolean> {
-        return context.settingsDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             prefs[booleanPreferencesKey("dark_mode")] ?: false
         }
     }
 
     override suspend fun setDarkMode(enabled: Boolean) {
-        context.settingsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             prefs[booleanPreferencesKey("dark_mode")] = enabled
         }
     }
 
     override fun getSearchPresets(): Flow<List<SearchFilterPreset>> {
-        return context.presetsDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             val presetsJson = prefs[stringPreferencesKey("presets")] ?: "[]"
             parsePresetsJson(presetsJson)
         }
     }
 
     override suspend fun saveSearchPreset(preset: SearchFilterPreset) {
-        context.presetsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentPresets = prefs[stringPreferencesKey("presets")] ?: "[]"
             val presetsList = parsePresetsJson(currentPresets).toMutableList()
             val existingIndex = presetsList.indexOfFirst { it.id == preset.id }
@@ -213,7 +208,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun deleteSearchPreset(presetId: String) {
-        context.presetsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentPresets = prefs[stringPreferencesKey("presets")] ?: "[]"
             val presetsList = parsePresetsJson(currentPresets).filter { it.id != presetId }
             prefs[stringPreferencesKey("presets")] = presetsToJson(presetsList)
@@ -262,14 +257,14 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getBrokerReviews(brokerId: String): Flow<List<BrokerReview>> {
-        return context.reviewsDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             val reviewsJson = prefs[stringPreferencesKey("reviews")] ?: "[]"
             parseReviewsJson(reviewsJson).filter { it.brokerId == brokerId }
         }
     }
 
     override suspend fun addBrokerReview(review: BrokerReview) {
-        context.reviewsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentReviews = prefs[stringPreferencesKey("reviews")] ?: "[]"
             val reviewsList = parseReviewsJson(currentReviews).toMutableList()
             reviewsList.add(review.copy(id = java.util.UUID.randomUUID().toString()))
@@ -313,7 +308,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun getLocationAlertSettings(): Flow<Pair<Boolean, List<MonitoredLocation>>> {
-        return context.locationAlertsDataStore.data.map { prefs ->
+        return context.appDataStore.data.map { prefs ->
             val enabled = prefs[booleanPreferencesKey("enabled")] ?: false
             val locationsJson = prefs[stringPreferencesKey("locations")] ?: "[]"
             val locations = parseLocationsJson(locationsJson)
@@ -322,13 +317,13 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun setLocationAlertsEnabled(enabled: Boolean) {
-        context.locationAlertsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             prefs[booleanPreferencesKey("enabled")] = enabled
         }
     }
 
     override suspend fun addMonitoredLocation(location: MonitoredLocation) {
-        context.locationAlertsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentJson = prefs[stringPreferencesKey("locations")] ?: "[]"
             val locations = parseLocationsJson(currentJson).toMutableList()
             locations.add(location.copy(id = UUID.randomUUID().toString()))
@@ -337,7 +332,7 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override suspend fun removeMonitoredLocation(locationId: String) {
-        context.locationAlertsDataStore.edit { prefs ->
+        context.appDataStore.edit { prefs ->
             val currentJson = prefs[stringPreferencesKey("locations")] ?: "[]"
             val locations = parseLocationsJson(currentJson).filter { it.id != locationId }
             prefs[stringPreferencesKey("locations")] = locationsToJson(locations)

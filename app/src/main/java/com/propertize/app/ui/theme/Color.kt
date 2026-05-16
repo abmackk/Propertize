@@ -18,6 +18,12 @@ val OnBackground = Color(0xFF1E293B)
 val OnSurface = Color(0xFF334155)
 val OnError = Color(0xFFFFFFFF)
 
+val DarkBackground = Color(0xFF0F172A)
+val DarkSurface = Color(0xFF1E293B)
+val DarkOnBackground = Color(0xFFF8FAFC)
+val DarkOnSurface = Color(0xFFE2E8F0)
+val DarkSurfaceVariant = Color(0xFF334155)
+
 val PlotColor = Color(0xFF10B981)
 val FlatColor = Color(0xFF3B82F6)
 val HouseColor = Color(0xFFF59E0B)

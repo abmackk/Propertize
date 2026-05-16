@@ -12,13 +12,25 @@ data class Property(
     val vastu: VastuDetails? = null,
     val brokerId: String = "",
     val latitude: Double? = null,
-    val longitude: Double? = null
+    val longitude: Double? = null,
+    val bedrooms: Int = 0,
+    val bathrooms: Int = 0,
+    val bhk: String = "",
+    val furnished: FurnishedStatus = FurnishedStatus.UNFURNISHED,
+    val amenities: List<String> = emptyList(),
+    val createdAt: Long = 0L
 )
 
 enum class PropertyType(val displayName: String) {
     PLOT("Plot/Land"),
     FLAT("Flat"),
     HOUSE("House")
+}
+
+enum class FurnishedStatus(val displayName: String) {
+    FURNISHED("Furnished"),
+    SEMI_FURNISHED("Semi-Furnished"),
+    UNFURNISHED("Unfurnished")
 }
 
 data class VastuDetails(

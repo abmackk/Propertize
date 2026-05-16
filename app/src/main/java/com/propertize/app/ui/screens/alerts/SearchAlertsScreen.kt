@@ -54,7 +54,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchAlertsScreen(
-    onBackClick: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     viewModel: SearchAlertsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -65,8 +65,10 @@ fun SearchAlertsScreen(
             TopAppBar(
                 title = { Text("Search Alerts") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                    if (onBackClick != null) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        }
                     }
                 },
                 actions = {

@@ -326,8 +326,7 @@ fun AddPropertyScreen(
                             facingDirection = facingDirection,
                             entranceDirection = entranceDirection,
                             isVastuCompliant = isVastuCompliant,
-                            imageUrls = imageUrls,
-                            brokerId = ""
+                            imageUrls = imageUrls
                         )
                     },
                     modifier = Modifier

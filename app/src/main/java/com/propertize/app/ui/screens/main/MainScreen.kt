@@ -31,8 +31,8 @@ import androidx.navigation.compose.rememberNavController
 import com.propertize.app.ui.screens.alerts.SearchAlertsScreen
 import com.propertize.app.ui.screens.broker.BrokerDetailScreen
 import com.propertize.app.ui.screens.broker.BrokerListingsScreen
-import com.propertize.app.ui.screens.compare.CompareScreen
 import com.propertize.app.ui.screens.home.HomeScreen
+import com.propertize.app.ui.screens.map.MapScreen
 import com.propertize.app.ui.screens.profile.ProfileScreen
 import com.propertize.app.ui.screens.recommendations.RecommendationsScreen
 import com.propertize.app.ui.navigation.BottomNavItem
@@ -41,14 +41,13 @@ import com.propertize.app.ui.navigation.BottomNavItem
 fun MainScreen(
     onPropertyClick: (String) -> Unit,
     onAddPropertyClick: () -> Unit,
-    onCompareClick: () -> Unit = {},
-    onCalculatorClick: () -> Unit = {},
+    onCalculatorClick: ((Long?) -> Unit) = {},
     onLogout: () -> Unit
 ) {
     val navController = rememberNavController()
     val items = listOf(
         BottomNavItem.Home,
-        BottomNavItem.Compare,
+        BottomNavItem.Map,
         BottomNavItem.Alerts,
         BottomNavItem.Recommendations,
         BottomNavItem.Brokers,
@@ -98,21 +97,20 @@ fun MainScreen(
                 HomeScreen(onPropertyClick = onPropertyClick)
             }
 
-            composable(BottomNavItem.Compare.route) {
-                CompareScreen(onBackClick = { })
+            composable(BottomNavItem.Map.route) {
+                MapScreen(onPropertyClick = onPropertyClick)
             }
 
             composable(BottomNavItem.Alerts.route) {
-                SearchAlertsScreen(onBackClick = { })
+                SearchAlertsScreen()
             }
 
             composable(BottomNavItem.Recommendations.route) {
-                RecommendationsScreen(onBackClick = { }, onPropertyClick = onPropertyClick)
+                RecommendationsScreen(onPropertyClick = onPropertyClick)
             }
 
             composable(BottomNavItem.Brokers.route) {
                 BrokerListingsScreen(
-                    onBackClick = { },
                     onPropertyClick = onPropertyClick,
                     onBrokerClick = { brokerId -> navController.navigate("broker/$brokerId") }
                 )
@@ -128,7 +126,11 @@ fun MainScreen(
             }
 
             composable(BottomNavItem.Profile.route) {
-                ProfileScreen(onPropertyClick = onPropertyClick, onLogout = onLogout)
+                ProfileScreen(
+                    onPropertyClick = onPropertyClick,
+                    onLogout = onLogout,
+                    onPresetsClick = { navController.navigate("presets") }
+                )
             }
         }
     }

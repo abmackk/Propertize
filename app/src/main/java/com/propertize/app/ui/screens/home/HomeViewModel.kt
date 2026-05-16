@@ -6,11 +6,15 @@ import com.propertize.app.domain.model.Property
 import com.propertize.app.domain.model.PropertyType
 import com.propertize.app.domain.repository.PropertyRepository
 import com.propertize.app.domain.repository.UserRepository
+import com.propertize.app.util.NetworkMonitor
+import com.propertize.app.util.NetworkStatus
+import com.propertize.app.util.Paginator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -40,7 +44,11 @@ data class FilterState(
     val minArea: Int = 0,
     val maxArea: Int = Int.MAX_VALUE,
     val vastuOnly: Boolean = false,
-    val sortOption: SortOption = SortOption.NEWEST
+    val sortOption: SortOption = SortOption.NEWEST,
+    val furnishedOnly: Boolean = false,
+    val newConstructionOnly: Boolean = false,
+    val bhkType: String? = null,
+    val bathrooms: Int? = null
 )
 
 data class HomeUiState(
@@ -58,15 +66,21 @@ data class HomeUiState(
     val maxPrice: Long = 100000000,
     val vastuOnly: Boolean = false,
     val sortOption: SortOption = SortOption.NEWEST,
+    val furnishedOnly: Boolean = false,
+    val newConstructionOnly: Boolean = false,
+    val bhkType: String? = null,
+    val bathrooms: Int? = null,
     val totalProperties: Int = 0,
     val currentPage: Int = 0,
-    val hasMorePages: Boolean = true
+    val hasMorePages: Boolean = true,
+    val isLoadingMore: Boolean = false
 )
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val propertyRepository: PropertyRepository,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val networkMonitor: NetworkMonitor
 ) : ViewModel() {
 
     companion object {
@@ -76,15 +90,21 @@ class HomeViewModel @Inject constructor(
     private val _filterState = MutableStateFlow(FilterState())
     private val _showFilterSheet = MutableStateFlow(false)
     private val _properties = MutableStateFlow<List<Property>>(emptyList())
-    private val _currentPage = MutableStateFlow(0)
+    private val _isLoadingMore = MutableStateFlow(false)
     private val _hasMorePages = MutableStateFlow(true)
+    val isOffline: StateFlow<Boolean> = networkMonitor.networkStatus
+        .map { it == NetworkStatus.Unavailable }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
+    private var paginator: Paginator<Property>? = null
 
     val uiState: StateFlow<HomeUiState> = combine(
         _properties,
         _filterState,
         _showFilterSheet,
+        _isLoadingMore,
         userRepository.getFavoriteIds()
-    ) { properties, filter, showSheet, favoriteIds ->
+    ) { properties, filter, showSheet, isLoadingMore, favoriteIds ->
         val filtered = properties.filter { property ->
             val typeMatch = filter.propertyType == null || property.type == filter.propertyType
             val searchMatch = filter.searchQuery.isEmpty() ||
@@ -95,11 +115,15 @@ class HomeViewModel @Inject constructor(
                     property.location.contains(filter.location, ignoreCase = true)
             val priceMatch = property.price in filter.minPrice..filter.maxPrice
             val vastuMatch = !filter.vastuOnly || (property.vastu?.isVastuCompliant == true)
+            val furnishedMatch = !filter.furnishedOnly || property.furnished != com.propertize.app.domain.model.FurnishedStatus.UNFURNISHED
+            val newConstructionMatch = !filter.newConstructionOnly || property.amenities.any { it.equals("New Construction", ignoreCase = true) }
+            val bhkMatch = filter.bhkType == null || property.bhk.contains(filter.bhkType, ignoreCase = true)
+            val bathroomMatch = filter.bathrooms == null || property.bathrooms >= filter.bathrooms
 
-            typeMatch && searchMatch && locationMatch && priceMatch && vastuMatch
+            typeMatch && searchMatch && locationMatch && priceMatch && vastuMatch && furnishedMatch && newConstructionMatch && bhkMatch && bathroomMatch
         }.sortedWith(compareBy {
             when (filter.sortOption) {
-                SortOption.NEWEST -> it.id
+                SortOption.NEWEST -> -it.createdAt
                 SortOption.PRICE_LOW_TO_HIGH -> it.price
                 SortOption.PRICE_HIGH_TO_LOW -> -it.price
                 SortOption.AREA_LOW_TO_HIGH -> it.area.toIntOrNull() ?: 0
@@ -120,9 +144,13 @@ class HomeViewModel @Inject constructor(
             maxPrice = filter.maxPrice,
             vastuOnly = filter.vastuOnly,
             sortOption = filter.sortOption,
+            furnishedOnly = filter.furnishedOnly,
+            newConstructionOnly = filter.newConstructionOnly,
+            bhkType = filter.bhkType,
+            bathrooms = filter.bathrooms,
             totalProperties = properties.size,
-            currentPage = _currentPage.value,
-            hasMorePages = _hasMorePages.value
+            hasMorePages = _hasMorePages.value,
+            isLoadingMore = isLoadingMore
         )
     }.stateIn(
         scope = viewModelScope,
@@ -131,19 +159,39 @@ class HomeViewModel @Inject constructor(
     )
 
     init {
-        loadProperties()
+        initializePaginator()
+        loadNextPage()
     }
 
-    private fun loadProperties() {
-        viewModelScope.launch {
-            try {
-                propertyRepository.getProperties().collect { properties ->
-                    _properties.value = properties
+    private fun initializePaginator() {
+        paginator = Paginator(
+            scope = viewModelScope,
+            loadMore = { lastDocument ->
+                propertyRepository.getPropertiesPage(PAGE_SIZE, lastDocument)
+            },
+            onItemsLoaded = { newProperties ->
+                _properties.value = _properties.value + newProperties
+                if (newProperties.isEmpty()) {
+                    _hasMorePages.value = false
                 }
-            } catch (e: Exception) {
-                // Error handled in UI state
+            },
+            onError = { error ->
+                // Error state is available for UI to consume
             }
+        )
+    }
+
+    fun retryLoad() {
+        viewModelScope.launch {
+            _properties.value = emptyList()
+            _hasMorePages.value = true
+            paginator?.reset()
+            loadNextPage()
         }
+    }
+
+    fun loadNextPage() {
+        paginator?.loadNextPage()
     }
 
     fun onTypeSelected(type: PropertyType?) {
@@ -184,12 +232,28 @@ class HomeViewModel @Inject constructor(
         _filterState.value = FilterState()
     }
 
+    fun onFurnishedChange(furnished: Boolean) {
+        _filterState.value = _filterState.value.copy(furnishedOnly = furnished)
+    }
+
+    fun onNewConstructionChange(newConstruction: Boolean) {
+        _filterState.value = _filterState.value.copy(newConstructionOnly = newConstruction)
+    }
+
+    fun onBhkTypeChange(bhkType: String?) {
+        _filterState.value = _filterState.value.copy(bhkType = bhkType)
+    }
+
+    fun onBathroomsChange(bathrooms: Int?) {
+        _filterState.value = _filterState.value.copy(bathrooms = bathrooms)
+    }
+
     fun refresh() {
         viewModelScope.launch {
             _properties.value = emptyList()
-            _currentPage.value = 0
             _hasMorePages.value = true
-            loadProperties()
+            paginator?.reset()
+            loadNextPage()
         }
     }
 }

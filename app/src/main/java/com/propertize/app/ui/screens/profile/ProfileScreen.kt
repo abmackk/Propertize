@@ -70,6 +70,7 @@ import com.propertize.app.domain.model.Property
 fun ProfileScreen(
     onPropertyClick: (String) -> Unit,
     onLogout: () -> Unit,
+    onPresetsClick: (() -> Unit)? = null,
     viewModel: ProfileViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -161,6 +162,35 @@ fun ProfileScreen(
                             properties = uiState.recentlyViewed,
                             onPropertyClick = onPropertyClick
                         )
+                    }
+                }
+
+                // Search Presets
+                item {
+                    Card(
+                        onClick = { onPresetsClick?.invoke() },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        enabled = onPresetsClick != null
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Bookmark,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = "Search Presets",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
                     }
                 }
 

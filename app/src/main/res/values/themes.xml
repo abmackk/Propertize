@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Propertize" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Propertize.Splash" parent="Theme.Propertize">
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:statusBarColor">@color/primary</item>
+    </style>
 </resources>

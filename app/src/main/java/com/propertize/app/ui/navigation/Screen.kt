@@ -3,8 +3,8 @@ package com.propertize.app.ui.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Calculate
-import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Recommend
@@ -16,7 +16,7 @@ enum class BottomNavItem(
     val icon: ImageVector
 ) {
     Home("home", "Home", Icons.Default.Home),
-    Compare("compare", "Compare", Icons.Default.Compare),
+    Map("map", "Map", Icons.Default.LocationOn),
     Alerts("alerts", "Alerts", Icons.Default.Notifications),
     Recommendations("recommendations", "For You", Icons.Default.Recommend),
     Brokers("brokers", "Brokers", Icons.Default.Bookmark),
